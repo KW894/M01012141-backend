@@ -1,0 +1,24 @@
+{
+  "name": "m01012141-backend",
+  "version": "1.0.0",
+  "description": "Backend server for 4 O'Clock Club",
+  "homepage": "https://github.com/KW894/M01012141-backend#readme",
+  "bugs": {
+    "url": "https://github.com/KW894/M01012141-backend/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KW894/M01012141-backend.git"
+  },
+  "license": "ISC",
+  "author": "Kai Wallace-sahel",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}
