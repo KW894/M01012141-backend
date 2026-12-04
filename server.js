@@ -1,13 +1,18 @@
 var express = require('express');
 var app = express();
 var cors = require('cors');
+var path = require('path');
 
 app.use(function(request, response, next) {
-    console.log("Incoming " + request.method + " request");
+    console.log("Incoming " + request.method + 
+        " request to " + request.url);
     next();
 });
 
 app.use(cors());
+
+var publicPath = path.resolve(__dirname, "images");
+app.use("/images", express.static(publicPath));
 
 require("dotenv").config({ path: "./config.env" });
 
@@ -31,6 +36,10 @@ let results= await collection.find({}).toArray();
 
 response.send(results);
 
+});
+
+app.use(function(request,reponse){
+    reponse.status(404).send("Page Not Found");
 });
 
 app.listen(3000, function() {
