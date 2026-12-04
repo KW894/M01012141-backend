@@ -2,6 +2,11 @@ var express = require('express');
 var app = express();
 var cors = require('cors');
 
+app.use(function(request, response, next) {
+    console.log("Incoming " + request.method + " request");
+    next();
+});
+
 app.use(cors());
 
 require("dotenv").config({ path: "./config.env" });
