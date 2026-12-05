@@ -17,7 +17,7 @@ app.use("/images", express.static(publicPath));
 
 require("dotenv").config({ path: "./config.env" });
 
-const { MongoClient } = require("mongodb");
+const { MongoClient, ObjectId } = require("mongodb");
 
 const uri = process.env.MONGODB_PREFIX +
     process.env.MONGODB_USERNAME + ":" +
@@ -46,7 +46,15 @@ app.post("/orders", async function(request, response) {
     response.send(result);
 });
 
+app.put("/lessons/:_id", async function(request, response) {
+    let collection= await db.collection("Lessons");
 
+    const query= {_id: new ObjectId(request.params._id)};
+    const updates = {$set: request.body};
+
+    let result= await collection.updateOne(query, updates);
+    response.send(result);
+});
 
 app.use(function(request,reponse){
     reponse.status(404).send("Page Not Found");
