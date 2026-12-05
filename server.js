@@ -10,6 +10,7 @@ app.use(function(request, response, next) {
 });
 
 app.use(cors());
+app.use(express.json());
 
 var publicPath = path.resolve(__dirname, "images");
 app.use("/images", express.static(publicPath));
@@ -37,6 +38,15 @@ let results= await collection.find({}).toArray();
 response.send(results);
 
 });
+
+app.post("/orders", async function(request, response) {
+    var body = request.body;
+    let collection= await db.collection("Orders");
+    let result= await collection.insertOne(body);
+    response.send(result);
+});
+
+
 
 app.use(function(request,reponse){
     reponse.status(404).send("Page Not Found");
