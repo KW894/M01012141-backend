@@ -54,6 +54,21 @@ app.get("/search", async function(request, response) {
     response.send(filteredLessons);
 });
 
+app.get("/enrolment/:lessonid", async function(request, response) {
+    let lessonId =parseInt(request.params.lessonid, 10);
+    let collection= await db.collection("Orders");
+    let orders = await collection.find({}).toArray();
+
+    let total = 0;
+    for (let order of orders) {
+        for (let id of order.cart) {
+            if (id === lessonId) {
+                total = total + 1;
+            }
+        }}
+        response.json(total);
+});
+
 app.post("/orders", async function(request, response) {
     var body = request.body;
     let collection= await db.collection("Orders");
