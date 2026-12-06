@@ -39,6 +39,21 @@ response.send(results);
 
 });
 
+app.get("/search", async function(request, response) {
+    let search= (request.query.q || "").toLowerCase();
+
+    let collection= await db.collection("Lessons");
+    let results= await collection.find({}).toArray();
+    let filteredLessons = results.filter(lesson => {
+
+        return lesson.subject.toLowerCase().includes(search) ||
+        lesson.location.toLowerCase().includes(search) ||
+        String(lesson.price).includes(search) ||
+        String(lesson.availability).includes(search);
+    });
+    response.send(filteredLessons);
+});
+
 app.post("/orders", async function(request, response) {
     var body = request.body;
     let collection= await db.collection("Orders");
